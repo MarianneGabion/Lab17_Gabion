@@ -7,9 +7,10 @@ $page = 'Orders';
 <body>
 <?php include 'component/nav.php'; ?>
 
-
 <div class="container-fluid">
   <div class="row">
+    <?php include 'component/sidebar.php'; ?>
+
     <main role="main" class="col-md-9 ml-sm-auto col-lg-10 px-md-4">
       <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
         <h1 class="h2">Orders</h1>
@@ -19,28 +20,34 @@ $page = 'Orders';
         <table class="table table-striped table-sm">
           <thead>
             <tr>
-              <th>Invoice #</th>
-              <th>Customer Name</th>
+              <th>ID</th>
+              <th>Customer</th>
               <th>Date</th>
-              <th>Sub Total</th>
+              <th>Subtotal</th>
               <th>Tax</th>
               <th>Total</th>
             </tr>
           </thead>
           <tbody>
-            <?php while($row = $result->fetch_assoc()): ?>
-              <tr>
-                <td><?= $row['inv_number'] ?></td>
-                <td><?= $row['cus_fname'] . ' ' . $row['cus_lname'] ?></td>
-                <td><?= date('d M Y', strtotime($row['inv_date'])) ?></td>
-                <td><?= number_format($row['inv_subtotal'], 2) ?></td>
-                <td><?= number_format($row['inv_tax'], 2) ?></td>
-                <td><?= number_format($row['inv_total'], 2) ?></td>
-              </tr>
-            <?php endwhile; ?>
+          <?php
+            include 'functions/order.php';
+            $orders = getAllOrders();
+            foreach($orders as $order){
+                $date = date('d M Y', strtotime($order['inv_date']));
+          ?>
+            <tr>
+              <td><?=$order['inv_number']?></td>
+              <td><?=$order['customer']?></td>
+              <td><?=$date?></td>
+              <td><?=number_format($order['inv_subtotal'],2)?></td>
+              <td><?=number_format($order['inv_tax'],2)?></td>
+              <td><?=number_format($order['inv_total'],2)?></td>
+            </tr>
+          <?php } ?>
           </tbody>
         </table>
       </div>
+
     </main>
   </div>
 </div>
