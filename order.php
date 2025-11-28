@@ -37,7 +37,7 @@ $page = 'Orders';
           ?>
             <tr>
               <td><?=$order['inv_number']?></td>
-              <td><?=$order['customer']?></td>
+              <td><?=$order['cus_fname'] . ' ' . $order['cus_lname']?></td>
               <td><?=$date?></td>
               <td><?=number_format($order['inv_subtotal'],2)?></td>
               <td><?=number_format($order['inv_tax'],2)?></td>

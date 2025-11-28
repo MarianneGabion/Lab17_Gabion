@@ -4,17 +4,16 @@ include 'connectdb.php';
 function getAllOrders() {
     $conn = Connect();
 
-    // JOIN invoice and customer to get customer name
     $query = "
-        SELECT i.inv_number, 
-               CONCAT(c.cus_fname,' ',c.cus_lname) AS customer,
-               i.inv_date, 
-               i.inv_subtotal, 
-               i.inv_tax, 
-               i.inv_total
+        SELECT i.inv_number, c.cus_fname, c.cus_lname, 
+        i.inv_date, 
+        i.inv_subtotal, 
+        i.inv_tax,
+        i.inv_total
         FROM invoice i
         JOIN customer c ON i.cus_code = c.cus_code
-        ORDER BY i.inv_number ASC
+        ORDER BY i.inv_date ASC
+
     ";
 
     $result = $conn->query($query);

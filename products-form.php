@@ -22,7 +22,7 @@
         <h1 class="h2">Products</h1>        
       </div>
       <div class="col-md-6">
-        <form>
+        <form action = "" method= "POST">
           <div class="form-row">
             <div class="form-group col-md-3">
               <label for="code">Product Code</label>
